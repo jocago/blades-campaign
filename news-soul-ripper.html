@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doskvol Newspapers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #2a2a2a;
+            padding: 20px;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .controls {
+            text-align: center;
+            margin-bottom: 30px;
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .controls button {
+            background: #4a4a4a;
+            color: #f0e6d2;
+            border: 2px solid #8b7355;
+            padding: 12px 24px;
+            margin: 0 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-family: 'Times New Roman', serif;
+            transition: all 0.3s;
+        }
+
+        .controls button:hover {
+            background: #6a6a6a;
+            transform: translateY(-2px);
+        }
+
+        .controls button.active {
+            background: #8b7355;
+            border-color: #f0e6d2;
+        }
+
+        .newspaper-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: none;
+        }
+
+        .newspaper-container.active {
+            display: block;
+        }
+
+        .newspaper {
+            background: #f0e6d2;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            border: 1px solid #8b7355;
+        }
+
+        .masthead {
+            text-align: center;
+            border-bottom: 4px double #000;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .newspaper-title {
+            font-size: 48px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            font-family: 'Georgia', serif;
+        }
+
+        .tagline {
+            font-style: italic;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .date {
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .headline {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 20px 0 10px 0;
+            line-height: 1.2;
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+        }
+
+        .subheadline {
+            font-size: 18px;
+            font-weight: bold;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .columns {
+            column-count: 2;
+            column-gap: 30px;
+            text-align: justify;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .single-column {
+            column-count: 1;
+            text-align: justify;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .columns p, .single-column p {
+            margin-bottom: 12px;
+        }
+
+        .byline {
+            font-style: italic;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .section-divider {
+            border-top: 2px solid #000;
+            margin: 25px 0;
+        }
+
+        .sidebar {
+            border: 2px solid #000;
+            padding: 15px;
+            margin: 20px 0;
+            background: #e8dcc8;
+        }
+
+        .sidebar-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .continued {
+            font-style: italic;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        /* Underground paper style */
+        .underground {
+            background: #d4c5a9;
+            border: none;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.7);
+        }
+
+        .underground .masthead {
+            border-bottom: 3px solid #000;
+        }
+
+        .warning-banner {
+            background: #000;
+            color: #f0e6d2;
+            padding: 10px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .drop-cap {
+            float: left;
+            font-size: 60px;
+            line-height: 50px;
+            padding-right: 8px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="controls">
+        <button onclick="showPaper('chronicle')" class="active" id="btn-chronicle">The Doskvol Chronicle</button>
+        <button onclick="showPaper('gazette')" id="btn-gazette">The Silk Shore Gazette</button>
+        <button onclick="showPaper('undercurrent')" id="btn-undercurrent">The Undercurrent</button>
+    </div>
+
+    <!-- Chronicle -->
+    <div class="newspaper-container active" id="chronicle">
+        <div class="newspaper">
+            <div class="masthead">
+                <div class="newspaper-title">The Doskvol Chronicle</div>
+                <div class="tagline">"Truth in Ink, Justice in Print"</div>
+                <div class="date">1st of Fallow, 848</div>
+            </div>
+
+            <div class="headline">MASS TRAGEDY IN SILK SHORE</div>
+            <div class="subheadline">Unauthorized Device Claims Dozens of Lives — One Suspect in Custody</div>
+
+            <div class="columns">
+                <p><span class="drop-cap">A</span>n unauthorized occult apparatus deployed in Silk Shore on New Year's Eve has resulted in one of the deadliest incidents in the district's recent history, with authorities confirming dozens of fatalities and multiple injuries.</p>
+
+                <p>The device, described by witnesses as a towering structure topped with an illuminated sphere, was erected without city sanction near a popular tavern in the entertainment quarter. Shortly after midnight, the apparatus activated with a blinding flash, causing immediate and catastrophic effects on nearby revelers.</p>
+
+                <p>"It was like someone reached inside my skull and scrambled everything," reported Millicent Harcross, a milliner who survived the incident after being pulled from the canal by an unknown Good Samaritan. "One moment I was toasting with my companions, the next I was in the water."</p>
+
+                <p>Mrs. Harcross is among the fortunate few who survived the incident. Authorities have recovered several bodies from the scene — two bearing gunshot wounds and several others who appear to have died from trauma sustained in falls during the chaos. However, numerous witnesses report seeing far more victims than bodies recovered, describing individuals who exhibited what Spirit Wardens term "hollowing" before disappearing from the scene.</p>
+
+                <p>The Spirit Wardens and Bluecoats both arrived after the incident had concluded, finding only the debris of the destroyed device and a handful of casualties. Their investigation relies heavily on witness testimony, which has proven fragmentary and contradictory.</p>
+
+                <p>The Spirit Wardens have confirmed the device was of occult origin but declined to elaborate on its intended purpose. "This was an unauthorized deployment of dangerous occult technology," their spokesman stated. "We are working to identify those responsible for its placement and operation."</p>
+
+                <p>Complicating the investigation are reports of unknown individuals at the scene before official response arrived. Witnesses describe people in non-standard uniforms using specialized equipment, including jars and electroplasmic implements, to process victims. The identity and affiliation of these individuals remains unknown, though their rapid response and specialized equipment suggests foreknowledge of the device's deployment.</p>
+
+                <p>The Bluecoats have expressed frustration with arriving after the fact. Inspector-Captain Hollis stated, "By the time we were alerted and arrived, the device had been destroyed and the scene was in chaos. We are attempting to reconstruct events from witness statements."</p>
+
+                <p>A suspect identified as Beryl has been taken into custody in connection with the incident. Authorities declined to specify the charges or clarify Beryl's alleged role in events.</p>
+            </div>
+
+            <div class="continued">Continued on page 4</div>
+
+            <div class="section-divider"></div>
+
+            <div class="sidebar">
+                <div class="sidebar-title">Leviathan Hunter Returns After Three-Month Voyage</div>
+                <div class="single-column" style="font-size: 13px;">
+                    <p>The leviathan hunter ship <em>Pale Empress</em> returned to port yesterday with a full harvest, marking one of the most successful expeditions of the season. Captain Morganth reported favorable conditions in the northern hunting grounds, though the crew suffered two casualties during the final hunt. Electroplasm prices are expected to stabilize in the coming weeks.</p>
+                </div>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <div class="sidebar">
+                <div class="sidebar-title">Opinion: A Failure of Security</div>
+                <div class="byline">By Cornelius Sleet, Senior Correspondent</div>
+                <div class="single-column">
+                    <p>How does an unauthorized occult device of this magnitude appear in one of our most populated entertainment districts without detection? The questions pile higher than the bodies.</p>
+                    <p>The Spirit Wardens' refusal to discuss the device's purpose is understandable from an investigative standpoint, but the public deserves answers. Was this an attack? An experiment gone wrong? And why were contracted personnel, rather than official Spirit Wardens, the first responders?</p>
+                    <p>The Bluecoats' admission that they arrived too late to even examine the device intact speaks to a fundamental failure in our city's protective infrastructure.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gazette -->
+    <div class="newspaper-container" id="gazette">
+        <div class="newspaper">
+            <div class="masthead">
+                <div class="newspaper-title">The Silk Shore Gazette</div>
+                <div class="tagline">"Your Voice in the Pleasure Districts"</div>
+                <div class="date">New Year's Edition — Special Report</div>
+            </div>
+
+            <div class="headline">NEW YEAR'S EVE MASSACRE</div>
+            <div class="subheadline">Mysterious Device Kills Several, Hollows Dozens More — Victims Vanish Before Authorities Arrive</div>
+
+            <div class="columns">
+                <p><span class="drop-cap">T</span>he new year came to Silk Shore not with celebration, but with death and mystery. An unauthorized occult device deployed near a popular tavern has left several dead and dozens more missing, with witnesses reporting scenes of horror that authorities arrived too late to verify.</p>
+
+                <p>The device appeared without warning, a towering structure that witnesses described as having an illuminated sphere at its peak. When it activated shortly after midnight, the effect was immediate and catastrophic.</p>
+
+                <p>"People just started dropping," said Crimson Mable, who witnessed events from her window. "Not fainting — worse. Like puppets with their strings cut. Some got back up, but they weren't... they weren't themselves anymore. Empty eyes, just wandering."</p>
+
+                <p>Authorities recovered several bodies from the scene, including two victims of gunshot wounds and several others who died from falls sustained during the panic. However, dozens more who witnesses describe as being affected by the device were gone by the time Bluecoats and Spirit Wardens arrived.</p>
+
+                <p>The Spirit Wardens' late arrival has left them working from secondhand accounts rather than direct observation. Their tight-lipped response regarding the device's nature and purpose has fueled speculation throughout the district, though they've confirmed the device was of occult origin.</p>
+
+                <p>Most troubling are witness reports of organized individuals present before official response arrived. These figures, described as wearing non-standard uniforms and carrying specialized equipment including jars and electroplasmic implements, appeared to be processing victims systematically.</p>
+
+                <p>"They had jars, like the Spirit Wardens carry," said one witness who asked not to be named. "And they were herding people — the ones who'd gone hollow — into lines. Then loading them into wagons. By the time the Bluecoats showed up, those wagons were long gone."</p>
+
+                <p>The identity and affiliation of these individuals remains unknown, though their rapid response and specialized equipment suggests either foreknowledge of the device's deployment or something more sinister.</p>
+
+                <p>The device itself was destroyed before authorities arrived, leaving only debris for investigation. Inspector-Captain Hollis acknowledged the difficulty: "We're reconstructing events from witness testimony and physical evidence of the destroyed apparatus. The investigation is complicated by the absence of victims and key evidence."</p>
+
+                <p>Witnesses describe the individual or individuals who destroyed the device in wildly varying terms — some report "a figure wreathed in lightning," others "workers in common dress." What no witness disputes is that the device's destruction halted whatever process was occurring.</p>
+
+                <p>Beryl, a local chandler, has been arrested in connection with the incident, though neighbors express confusion at the accusation. The shop remains shuttered with Bluecoats posted outside.</p>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <div class="sidebar">
+                <div class="sidebar-title">The Survivors' Burden</div>
+                <div class="single-column">
+                    <p>Among the chaos and death, a handful survived intact. How they escaped the fate of dozens of others remains unclear. Some credit quick thinking, others dumb luck, and a few whisper of intervention by unknown protectors.</p>
+                    <p>"Someone pulled me from the canal," said milliner Millicent Harcross. "I never saw their face. But I'm alive because they acted."</p>
+                    <p>The Spirit Wardens have not explained why some were spared while others became hollows. For the survivors, the question haunts them: Why me?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Undercurrent -->
+    <div class="newspaper-container" id="undercurrent">
+        <div class="newspaper underground">
+            <div class="warning-banner">
+                ⚠ THIS BROADSHEET OPERATES WITHOUT OFFICIAL SANCTION — DISTRIBUTE AT YOUR OWN RISK ⚠
+            </div>
+
+            <div class="masthead">
+                <div class="newspaper-title">The Undercurrent</div>
+                <div class="tagline">An Unofficial Account of Doskvol's Hidden Stories</div>
+                <div class="date">Whispers from the Streets — Free (if you can find it)</div>
+            </div>
+
+            <div class="headline">THE SOUL HARVEST</div>
+            <div class="subheadline">What the Spirit Wardens Won't Tell You About New Year's Eve</div>
+
+            <div class="single-column">
+                <p><span class="drop-cap">L</span>et's be clear about what happened in Silk Shore: this was not an accident, not a malfunction, not an experiment gone wrong. This was a deliberate harvest of human souls. And it nearly succeeded.</p>
+
+                <p><strong>THE DEVICE:</strong> Occult sources identify the apparatus as a Soul Ripper — technology designed to forcibly separate spirit from flesh. The "hollows" the Spirit Wardens are quietly disposing of? Those were people. Dozens of them. Their souls were ripped from their bodies and collected.</p>
+
+                <p><strong>THE COLLECTORS:</strong> Those mysterious figures with jars and electroplasmic prods? They weren't civic responders. They were private contractors — and our sources say they were working for the Dimmer Sisters. They arrived with the exact equipment needed to harvest souls before any official response could interfere.</p>
+
+                <p><strong>THE VANISHING:</strong> Authorities found a few bodies — gunshot victims, people who fell — but dozens of hollows simply disappeared. Loaded into wagons and hauled away before Bluecoats or Spirit Wardens arrived. Where did they go? What are the Dimmer Sisters doing with that many soulless bodies?</p>
+
+                <p><strong>THE QUESTION OF TIMING:</strong> The device wasn't sanctioned. Nobody knew it would be there. Except the people with soul-catching equipment who arrived within minutes of its activation. This was planned. This was coordinated. This was industrial.</p>
+
+                <p><strong>THE RESISTANCE:</strong> Someone — we're protecting their identity — recognized what was happening and destroyed the device before the harvest was complete. This act saved lives. The Spirit Wardens know it. The Bluecoats suspect it. But officially? The destroyer is a criminal.</p>
+
+                <p><strong>THE SCAPEGOAT:</strong> Beryl is innocent. A chandler with bad lungs who barely leaves their shop is the mastermind behind a Soul Ripper? Please. Someone gave the Bluecoats a name to chase. Someone who knew Beryl couldn't fight back.</p>
+
+                <p><strong>THE REAL QUESTION:</strong> Who needs dozens of souls harvested in one night? What are they powering? What are they building? Our sources whisper about the Dimmer Sisters, but this operation seems too bold, too public for their usual style.</p>
+
+                <p><strong>THE COVER-UP:</strong> The Spirit Wardens' silence isn't about investigation. It's about concealment. They arrived too late to stop it, too late to even see it happen. Now they're piecing together a crime scene from witness testimony while the real perpetrators have already moved the evidence — living evidence — to some unknown location.</p>
+
+                <p style="text-align: center; font-style: italic; font-weight: bold; margin-top: 20px;">This wasn't the first attempt. It won't be the last. Someone in this city is collecting souls on an industrial scale.</p>
+            </div>
+
+            <div class="section-divider"></div>
+
+            <div class="sidebar">
+                <div class="sidebar-title">Whispers & Rumors</div>
+                <div class="single-column" style="font-size: 12px;">
+                    <p>• The tavern where the device was erected has three different names depending on who you ask. Authorities refuse to confirm which establishment was involved, protecting someone.</p>
+                    <p>• A gondolier reported their boat stolen near the incident site. It was found drifting near Crow's Foot with an unconscious individual aboard — one of the mysterious contractors. Claims no memory of the night.</p>
+                    <p>• Spirit Wardens arrived to find only debris and a few bodies. The hollows — dozens of them — were already gone, loaded into wagons by the Dimmer Sisters' people.</p>
+                    <p>• The gunshot victims? Word is someone fought back against the collectors. Two shots, two down. Then they grabbed one of the contractors and made their escape.</p>
+                    <p>• At least two survivors describe being pulled to safety by unknown individuals who moved with purpose through the chaos. Heroes or accomplices? Depends who you ask.</p>
+                    <p>• Several information brokers have gone to ground since the incident. Asking questions about New Year's Eve seems to be hazardous to your health.</p>
+                    <p>• The hollows weren't quietly transported to Spirit Warden facilities. They were taken by the Dimmer Sisters' contractors before official response arrived. Their families will never know what happened to them.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; font-size: 11px; font-style: italic; margin-top: 20px; border-top: 1px solid #000; padding-top: 10px;">
+                The Undercurrent receives no funding from official sources. Pass it along. Share what you know. The truth is our only weapon.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPaper(paper) {
+            document.querySelectorAll('.newspaper-container').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.querySelectorAll('.controls button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(paper).classList.add('active');
+            document.getElementById('btn-' + paper).classList.add('active');
+        }
+    </script>
+</body>
+</html>
